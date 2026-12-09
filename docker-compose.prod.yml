@@ -7,7 +7,7 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      DOMAIN: ${DOMAIN:?Definis DOMAIN dans .env (ex: twingo.duckdns.org)}
+      DOMAIN: "${DOMAIN:?Definis DOMAIN dans .env}"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -27,9 +27,9 @@ services:
       PORT: 4000
       DATA_DIR: /app/data
       UPLOAD_DIR: /app/uploads
-      JWT_SECRET: ${JWT_SECRET:?Definis JWT_SECRET dans .env}
-      PASSWORD_PEPPER: ${PASSWORD_PEPPER:?Definis PASSWORD_PEPPER dans .env}
-      CORS_ORIGINS: ${CORS_ORIGINS:?Definis CORS_ORIGINS dans .env}
+      JWT_SECRET: "${JWT_SECRET:?Definis JWT_SECRET dans .env}"
+      PASSWORD_PEPPER: "${PASSWORD_PEPPER:?Definis PASSWORD_PEPPER dans .env}"
+      CORS_ORIGINS: "${CORS_ORIGINS:?Definis CORS_ORIGINS dans .env}"
       COOKIE_SECURE: "true"
       COOKIE_SAME_SITE: "lax"
       TRUST_PROXY: "true"
