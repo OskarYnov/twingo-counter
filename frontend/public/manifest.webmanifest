@@ -1,0 +1,18 @@
+{
+  "name": "Compteur de Twingos",
+  "short_name": "Twingo!",
+  "description": "Le jeu de route : compte les Twingos en duel ou entre amis, en temps réel.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF5",
+  "theme_color": "#FFD400",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

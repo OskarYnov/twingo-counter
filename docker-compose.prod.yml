@@ -1,0 +1,52 @@
+services:
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Definis DOMAIN dans .env (ex: twingo.duckdns.org)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/uploads
+      JWT_SECRET: ${JWT_SECRET:?Definis JWT_SECRET dans .env}
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER:?Definis PASSWORD_PEPPER dans .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Definis CORS_ORIGINS dans .env}
+      COOKIE_SECURE: "true"
+      COOKIE_SAME_SITE: "lax"
+      TRUST_PROXY: "true"
+    volumes:
+      - twingo_data:/app/data
+      - twingo_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  twingo_data:
+  twingo_uploads:
+  caddy_data:
+  caddy_config:

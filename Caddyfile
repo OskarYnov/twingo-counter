@@ -1,0 +1,38 @@
+{$DOMAIN} {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "geolocation=(), microphone=(), payment=()"
+        -Server
+    }
+
+    # Uploads photo (max 6 Mo)
+    handle /api/uploads/* {
+        request_body {
+            max_size 6MB
+        }
+        reverse_proxy backend:4000
+    }
+
+    # API REST
+    handle /api/* {
+        request_body {
+            max_size 128KB
+        }
+        reverse_proxy backend:4000
+    }
+
+    # WebSocket Socket.io
+    handle /socket.io/* {
+        reverse_proxy backend:4000
+    }
+
+    # Frontend SPA (React + Vite)
+    handle {
+        reverse_proxy frontend:80
+    }
+}
